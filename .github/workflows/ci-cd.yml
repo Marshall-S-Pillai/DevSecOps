@@ -1,0 +1,21 @@
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  security-events: write
+
+jobs:
+  call-reusable:
+    uses: ./.github/workflows/reusable-devsecops.yml
+    with:
+      image-name: ghcr.io/${{ github.repository_owner }}/devsecops
+      java-version: '17'
+    secrets: inherit
